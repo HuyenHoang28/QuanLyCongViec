@@ -1,0 +1,36 @@
+# Thay các placeholder bằng tài khoản GitHub thật (ví dụ @hoangms20).
+# Với CODEOWNERS, dòng SAU ghi đè dòng trước nên quy tắc cụ thể đặt cuối.
+
+/backend/                                  @HUYEN_GITHUB
+/docs/erd.md                               @HUYEN_GITHUB
+/docs/permissions.md                       @HUYEN_GITHUB
+/docs/api.md                               @HUYEN_GITHUB
+/AGENTS.md                                 @HUYEN_GITHUB
+
+/frontend/src/api/                         @PHUC_GITHUB
+/frontend/src/features/auth/               @PHUC_GITHUB
+/frontend/src/features/projects/           @PHUC_GITHUB
+/frontend/src/features/tasks/              @PHUC_GITHUB
+/frontend/src/features/comments/           @PHUC_GITHUB
+/frontend/src/pages/                       @PHUC_GITHUB
+
+/frontend/src/features/dashboard/          @DIEP_GITHUB
+/frontend/src/features/reports/            @DIEP_GITHUB
+/backend/app/routers/dashboard*            @DIEP_GITHUB
+/backend/app/services/dashboard*           @DIEP_GITHUB
+/backend/app/schemas/dashboard*            @DIEP_GITHUB
+/backend/app/routers/reports*              @DIEP_GITHUB
+/backend/app/services/reports*             @DIEP_GITHUB
+/backend/app/schemas/reports*              @DIEP_GITHUB
+
+/frontend/src/components/ui/               @QUAN_GITHUB
+/frontend/src/index.css                    @QUAN_GITHUB
+/docs/design-system.md                     @QUAN_GITHUB
+
+/backend/tests/                            @MAI_GITHUB
+/frontend/e2e/                             @MAI_GITHUB
+/.github/                                  @MAI_GITHUB
+/docker-compose.yml                        @MAI_GITHUB
+/docs/test-plan.md                         @MAI_GITHUB
+/docs/deploy.md                            @MAI_GITHUB
+/README.md                                 @MAI_GITHUB
