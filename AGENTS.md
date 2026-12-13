@@ -22,7 +22,7 @@ Web quản lý công việc theo dự án (BTL môn Web). Mục tiêu: **web dù
 | Lint | Backend: ruff. Frontend: ESLint + Prettier (Mai thêm) |
 | Deploy | Backend: Render. Frontend: Vercel. Chỉnh trong `docs/deploy.md` |
 
-Thêm thư viện mới (Python hay npm) phải hỏi nhóm trưởng (Huyền) trước. Thư viện dự kiến cần sau này: `@dnd-kit` (kéo-thả), `recharts` (biểu đồ), `date-fns`, `jspdf` (PDF).
+Thêm thư viện mới (Python hay npm) phải hỏi moi nguoi trước. Thư viện dự kiến cần sau này: `@dnd-kit` (kéo-thả), `recharts` (biểu đồ), `date-fns`, `jspdf` (PDF).
 
 ## 3. Phân vai và quyền sửa
 
@@ -106,6 +106,7 @@ docs/
 docker compose up -d                                  # Postgres local
 cd backend && pip install -r requirements-dev.txt
 cd backend && alembic upgrade head                    # áp migration
+cd backend && python -m scripts.seed                  # dữ liệu mẫu (huyen@demo.vn / Demo@1234)
 cd backend && uvicorn app.main:app --reload           # http://localhost:8000/docs
 cd backend && pytest && ruff check .
 cd frontend && npm install && npm run dev             # http://localhost:5173

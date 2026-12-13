@@ -4,6 +4,15 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+ignore = [
+  "B008",  # Depends()/Query() trong tham số là cách dùng chuẩn của FastAPI
+  "UP042", # giữ (str, Enum) để giá trị so sánh trực tiếp với chuỗi
+]
+
+[tool.ruff.lint.per-file-ignores]
+"alembic/versions/*" = ["E501", "I"]  # file sinh tự động
+"tests/*" = ["E501"]
+"scripts/*" = ["E501"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
