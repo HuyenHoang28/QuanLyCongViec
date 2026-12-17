@@ -18,6 +18,7 @@ python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\act
 pip install -r requirements-dev.txt
 cp .env.example .env                                # Windows: copy .env.example .env
 alembic upgrade head
+python -m scripts.seed                              # dữ liệu mẫu, tuỳ chọn
 uvicorn app.main:app --reload
 
 # 3. Frontend (http://localhost:5173) — mở terminal khác
@@ -25,6 +26,8 @@ cd frontend
 npm install
 npm run dev
 ```
+
+Sau khi seed, đăng nhập thử bằng `huyen@demo.vn` / `Demo@1234` (cũng có `phuc@`, `diep@`, `quan@`, `mai@demo.vn`, cùng mật khẩu).
 
 ## Tài liệu
 

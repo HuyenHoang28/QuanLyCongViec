@@ -2,12 +2,10 @@ from logging.config import fileConfig
 
 from sqlalchemy import create_engine
 
+import app.models  # noqa: F401  (để autogenerate thấy mọi bảng)
 from alembic import context
 from app.core.config import settings
 from app.db.session import Base
-
-# Import mọi model ở đây để autogenerate thấy được, ví dụ:
-# from app.models import user, project, task, comment  # noqa: F401
 
 config = context.config
 if config.config_file_name is not None:
