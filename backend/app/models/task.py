@@ -44,6 +44,9 @@ class Task(Base):
     comments: Mapped[list["Comment"]] = relationship(  # noqa: F821
         back_populates="task", cascade="all, delete-orphan", order_by="Comment.id"
     )
+    notifications: Mapped[list["Notification"]] = relationship(  # noqa: F821
+        back_populates="task", cascade="all, delete-orphan"
+    )
     checklist: Mapped[list["ChecklistItem"]] = relationship(  # noqa: F821
         back_populates="task",
         cascade="all, delete-orphan",

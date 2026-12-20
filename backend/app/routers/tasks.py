@@ -34,7 +34,7 @@ def get_task(task_id: int, db: DbSession, user: CurrentUser):
 @router.patch("/tasks/{task_id}", response_model=TaskDetail)
 def update_task(task_id: int, data: TaskUpdate, db: DbSession, user: CurrentUser):
     task, _ = get_task_as_member(db, task_id, user)
-    return task_service.update_task(db, task, data)
+    return task_service.update_task(db, task, user, data)
 
 
 @router.delete("/tasks/{task_id}", status_code=status.HTTP_204_NO_CONTENT)

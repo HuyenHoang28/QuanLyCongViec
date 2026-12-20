@@ -12,6 +12,8 @@ erDiagram
     tasks ||--o{ comments : "có"
     tasks ||--o{ checklist_items : "có"
     users ||--o{ comments : "viết"
+    users ||--o{ notifications : "nhận"
+    tasks ||--o{ notifications : "sinh ra"
     users ||--o{ projects : "tạo (created_by)"
 ```
 
@@ -69,8 +71,19 @@ KPI cho dashboard (Điệp):
 
 **comments**: `id`, `task_id` (FK CASCADE), `author_id` (FK users), `content` text, `created_at`, `updated_at`.
 
+**notifications**
+| Cột | Kiểu | Ghi chú |
+|---|---|---|
+| id | int PK | |
+| user_id | int FK users | người nhận, ON DELETE CASCADE |
+| task_id | int FK tasks | ON DELETE CASCADE |
+| type | varchar(30) | `task_assigned` / `task_due_soon` / `task_overdue` |
+| message | varchar(400) | |
+| due_date | timestamptz null | mốc hạn đã nhắc; unique cùng (user_id, task_id, type) |
+| read_at | timestamptz null | null = chưa đọc |
+| created_at | timestamptz | |
+
 ## Quy ước
 - Giờ lưu UTC (`timestamptz`). Frontend tự đổi sang giờ Việt Nam khi hiển thị.
 - Xoá dự án thì xoá luôn thành viên, task, bình luận, checklist.
 - Xoá thành viên khỏi dự án thì task đang giao cho họ chuyển về "chưa giao".
-- Chưa có bảng `notifications`; thêm sau nếu kịp thời gian.

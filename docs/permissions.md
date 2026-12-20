@@ -26,6 +26,9 @@ Kiểm tra ở backend, hàm dùng chung nằm ở `backend/app/services/permiss
 | Sửa bình luận | 404 | chỉ của mình, còn lại 403 | chỉ của mình, còn lại 403 |
 | Xoá bình luận | 404 | chỉ của mình, còn lại 403 | ✅ |
 
+## Thông báo
+Mỗi người chỉ xem và đánh dấu đọc thông báo của chính mình (của người khác: 404). Bị xoá khỏi dự án thì không còn thấy thông báo của dự án đó.
+
 ## Ràng buộc nghiệp vụ
 - Người được giao task phải là thành viên dự án, nếu không trả 400.
 - Không hạ vai trò hay xoá owner cuối cùng: 400.
