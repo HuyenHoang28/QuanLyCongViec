@@ -10,7 +10,7 @@ import {
 export const PROJECTS_KEY = ['projects'];
 
 // Lỗi 4xx (403, 404...) thử lại cũng vô ích: chỉ retry khi mất mạng (status 0) hoặc lỗi 5xx.
-function retryServerErrors(failureCount, error) {
+export function retryServerErrors(failureCount, error) {
   const status = error?.status ?? 0;
   return failureCount < 2 && (status === 0 || status >= 500);
 }
@@ -20,7 +20,7 @@ export function useProjects() {
 }
 
 // id từ URL là chuỗi, từ API là số: chuẩn hoá để key luôn khớp.
-const projectKey = (id) => [...PROJECTS_KEY, String(id)];
+export const projectKey = (id) => [...PROJECTS_KEY, String(id)];
 
 export function useProject(id) {
   return useQuery({

@@ -86,3 +86,26 @@ Phục vụ 3 trạng thái bắt buộc cho mọi màn hình:
 - [x] Chốt bảng màu, typography (`frontend/src/index.css`)
 - [x] Bộ component dùng chung trong `frontend/src/components/ui/`
 - [x] Mô tả từng component và cách dùng cho Phúc/Điệp tái sử dụng
+
+## 4. Ghi chú từ Phúc cho Quân (cần xử lý)
+
+Phát hiện khi làm Kanban, chi tiết task và thành viên. Code mới của Phúc đã dùng `Modal`, `Button`, `Toast` trong `components/ui/`, không dùng `Temp*` nữa.
+
+**Thay `TempModal` / `TempButton`**
+- Còn dùng ở `pages/ProjectsPage.jsx`, `features/projects/ProjectFormModal.jsx`, `features/projects/DeleteProjectModal.jsx`. Thay xong thì xoá `features/projects/TempModal.jsx`.
+- `ProjectFormModal` còn dùng `AuthField` và một `<textarea>` tự style: nên đổi sang `Input` / `Textarea`.
+- `TempModal` hiện dạng bottom sheet trên mobile (`items-end`, bo góc trên). `Modal` luôn ở giữa màn hình; cân nhắc giữ kiểu bottom sheet cho màn nhỏ.
+
+**`Modal`**
+- Id tiêu đề cố định `ui-modal-title`: hai modal cùng lúc sẽ trùng id. Nên dùng `useId()`.
+- Chưa giữ focus trong modal (Tab đi ra trang phía sau) và chưa trả focus về nút đã mở modal khi đóng.
+- Chưa có modal xác nhận chung: Phúc đang dùng `window.confirm` để xoá bình luận. Nếu Quân làm `ConfirmDialog` thì báo Phúc để thay.
+
+**`Select` / `Input`**
+- Chưa có prop `size`: trong hàng dày (vai trò thành viên, trạng thái task) Phúc đang ghi đè bằng `className="py-1.5 text-sm"`.
+
+**Thông báo (chuông) và giao diện mobile**
+- `ToastProvider` đã được bọc trong `pages/AppLayout.jsx`, nên trong app có thể gọi `useToast()` luôn.
+- Link mở thẳng một task: `/projects/{project_id}?task={task_id}`. Tab thành viên: `?tab=members`. Chuông thông báo nên dẫn tới link này.
+- `pages/AppLayout.jsx` còn hard-code `bg-white`, `bg-black/40`, `border-muted/20`. Phúc không sửa để tránh đụng việc chỉnh mobile của Quân.
+- Kanban trên mobile: các cột cuộn ngang, mỗi cột rộng `85vw`, có snap. Kéo-thả trên cảm ứng: giữ khoảng 200ms rồi kéo.
