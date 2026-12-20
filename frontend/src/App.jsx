@@ -3,6 +3,7 @@ import RequireAuth from './features/auth/RequireAuth.jsx';
 import AppLayout from './pages/AppLayout.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
+import ProjectDetailPage from './pages/ProjectDetailPage.jsx';
 import ProjectsPage from './pages/ProjectsPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 
@@ -14,6 +15,7 @@ export default function App() {
       <Route element={<RequireAuth>{(user) => <AppLayout user={user} />}</RequireAuth>}>
         <Route index element={<Navigate to="/projects" replace />} />
         <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/projects/:projectId" element={<ProjectDetailPage />} />
       </Route>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

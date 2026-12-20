@@ -1,15 +1,14 @@
 import { apiFetch } from './client.js';
 
-// Hợp đồng theo docs/api.md. Body/response chưa được chốt ở đó, đang giả định:
-//   register: { email, display_name, password } -> user
-//   login:    { email, password } -> { access_token, token_type }
-//   me:       -> { id, email, display_name }
-// Huyền chốt khác thì chỉ sửa file này.
+// Hợp đồng theo docs/api.md:
+//   register: { email, full_name, password } -> { access_token, token_type, user }
+//   login:    { email, password }            -> { access_token, token_type, user }
+//   me:       -> UserBrief { id, full_name, email }
 
-export function register({ email, displayName, password }) {
+export function register({ fullName, email, password }) {
   return apiFetch('/api/auth/register', {
     method: 'POST',
-    body: JSON.stringify({ email, display_name: displayName, password }),
+    body: JSON.stringify({ email, full_name: fullName, password }),
   });
 }
 

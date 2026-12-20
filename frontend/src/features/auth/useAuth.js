@@ -14,30 +14,24 @@ export function useCurrentUser() {
   });
 }
 
-export function useLogin() {
+// Login và register đều trả { access_token, user }: lưu token và đặt sẵn user vào cache.
+function useTokenMutation(mutationFn) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: login,
+    mutationFn,
     onSuccess: (data) => {
       setToken(data.access_token);
-      queryClient.invalidateQueries({ queryKey: ME_QUERY_KEY });
+      queryClient.setQueryData(ME_QUERY_KEY, data.user);
     },
   });
 }
 
-// Đăng ký xong đăng nhập luôn bằng chính thông tin vừa nhập.
+export function useLogin() {
+  return useTokenMutation(login);
+}
+
 export function useRegister() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: async (values) => {
-      await register(values);
-      return login({ email: values.email, password: values.password });
-    },
-    onSuccess: (data) => {
-      setToken(data.access_token);
-      queryClient.invalidateQueries({ queryKey: ME_QUERY_KEY });
-    },
-  });
+  return useTokenMutation(register);
 }
 
 export function useLogout() {
@@ -49,5 +43,5 @@ export function useLogout() {
 }
 
 export function displayNameOf(user) {
-  return user?.display_name || user?.email || '';
+  return user?.full_name || user?.email || '';
 }
