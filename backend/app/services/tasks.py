@@ -8,6 +8,7 @@ from app.core.time import utcnow
 from app.models import ChecklistItem, Task, User
 from app.models.enums import TaskStatus
 from app.schemas.task import ChecklistCreate, ChecklistUpdate, TaskCreate, TaskUpdate
+from app.services.notifications import notify_assigned
 from app.services.permissions import get_membership
 
 
@@ -57,11 +58,12 @@ def create_task(db: Session, project_id: int, user: User, data: TaskCreate) -> T
         completed_at=utcnow() if data.status == TaskStatus.done else None,
     )
     db.add(task)
+    notify_assigned(db, task, user)
     db.commit()
     return task
 
 
-def update_task(db: Session, task: Task, data: TaskUpdate) -> Task:
+def update_task(db: Session, task: Task, user: User, data: TaskUpdate) -> Task:
     changes = data.model_dump(exclude_unset=True)
     # Các trường bắt buộc không được set null.
     for required in ("title", "status", "priority"):
@@ -69,8 +71,11 @@ def update_task(db: Session, task: Task, data: TaskUpdate) -> Task:
             raise HTTPException(422, f"{required} không được null")
     if "assignee_id" in changes:
         _check_assignee(db, task.project_id, changes["assignee_id"])
+    previous_assignee = task.assignee_id
     for field, value in changes.items():
         setattr(task, field, value)
+    if task.assignee_id != previous_assignee:
+        notify_assigned(db, task, user)
     if "status" in changes:
         # Chỉ ghi nhận thời điểm hoàn thành khi thực sự chuyển sang done.
         task.completed_at = utcnow() if task.status == TaskStatus.done else None

@@ -7,7 +7,7 @@ services:
       POSTGRES_PASSWORD: app
       POSTGRES_DB: quanlycongviec
     ports:
-      - "5432:5432"
+      - "${DB_PORT:-5432}:5432"  # đổi cổng bằng file .env ở gốc repo nếu 5432 bận
     volumes:
       - pgdata:/var/lib/postgresql/data
 

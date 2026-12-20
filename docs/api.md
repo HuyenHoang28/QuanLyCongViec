@@ -89,8 +89,53 @@ Danh sách checklist nằm trong `TaskDetail.checklist`.
 | PATCH | `/api/comments/{id}` | `{content}` | `Comment` (chỉ tác giả) |
 | DELETE | `/api/comments/{id}` | | 204 (tác giả hoặc owner) |
 
-## Dashboard / báo cáo (Điệp)
-_Chưa có._ Điệp thêm router vào `backend/app/main.py` (đã có chỗ ghi chú sẵn) và ghi endpoint vào đây.
+## Dashboard và báo cáo
+
+| Method | Path | Query | Trả về |
+|---|---|---|---|
+| GET | `/api/dashboard` | `project_id`, `priority`, `preset`, `due_from`, `due_to` | `DashboardOut`. `preset` mặc định `all` |
+| GET | `/api/reports` | như trên, thêm `assignee_id` | `{filters, summary, tasks, total}`. `preset` mặc định `week` |
+| GET | `/api/reports/export.csv` | như `/api/reports` | file CSV UTF-8 có BOM, phân cách `;` |
+
+- `preset`: `all`, `today`, `week`, `month` (tính theo lịch Việt Nam, UTC+7), lọc theo `due_date`. Không dùng chung với `due_from`/`due_to` (400).
+- `project_id` không tham gia: 404. Chỉ tính task thuộc dự án mình là thành viên.
+
+```jsonc
+// Kpi
+{ "total": 16, "by_status": {"todo": 6, "doing": 5, "done": 5},
+  "on_time": 3, "early": 2, "late": 2, "on_time_eligible": 5, "on_time_rate": 0.6,  // null nếu mẫu số 0
+  "overdue": 2, "missing_dates": 0, "not_due": 9 }
+
+// TaskRow
+{ "id", "project_id", "project_name", "title", "status", "priority",
+  "assignee_id", "assignee_name", "created_at", "due_date", "completed_at",
+  "outcome": "early|on_time|late|missing_dates|overdue|not_due", "outcome_label": "Quá hạn" }
+
+// DashboardOut
+{ "filters": {...}, "kpi": Kpi,
+  "by_project": [ {"project_id", "project_name", ...Kpi} ],
+  "by_member":  [ {"user_id", "full_name", ...Kpi} ],   // user_id null = chưa giao
+  "overdue_tasks": TaskRow[], "today_tasks": TaskRow[], "upcoming_tasks": TaskRow[] }
+```
+
+Tải CSV cần gửi kèm token, nên không dùng thẻ `<a href>` trực tiếp: fetch về dạng blob rồi tạo link tải.
+
+## Thông báo
+
+| Method | Path | Trả về |
+|---|---|---|
+| GET | `/api/notifications?unread_only=false&limit=50` | `{items: Notification[], unread_count}` mới nhất trước |
+| POST | `/api/notifications/{id}/read` | `Notification` (không phải của mình: 404) |
+| POST | `/api/notifications/read-all` | 204 |
+
+```jsonc
+// Notification
+{ "id", "type": "task_assigned|task_due_soon|task_overdue", "message": "tiếng Việt, hiển thị luôn",
+  "task_id", "project_id", "read_at": "…" | null, "created_at" }
+```
+
+- Giao việc cho người khác thì người đó nhận `task_assigned`.
+- Nhắc hạn (còn dưới 24 giờ, hoặc quá hạn) được tạo khi gọi GET, mỗi mốc hạn một lần. Frontend gọi lại định kỳ (ví dụ `refetchInterval: 60000`).
 
 ## Gợi ý cho Phúc
 - Gọi API chỉ qua `frontend/src/api/`. Hàm `apiFetch` đã tự gắn token lấy từ `localStorage.token`.
