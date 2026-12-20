@@ -2,15 +2,78 @@
 
 /* Design tokens — Quân sở hữu. Mọi màu/font/spacing lấy từ đây, không hard-code. */
 @theme {
-  --color-primary: #2563eb;
+  /* Brand & primary (chuyển thể từ QLCV Indigo) */
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-primary-soft: #e0e7ff;
+  --color-primary-subtle: #eef2ff;
+
+  /* Semantic states */
   --color-danger: #dc2626;
+  --color-danger-soft: #fee2e2;
+  --color-warning: #d97706;
+  --color-warning-soft: #fef3c7;
   --color-success: #16a34a;
+  --color-success-soft: #dcfce7;
+  --color-info: #2563eb;
+  --color-info-soft: #dbeafe;
+
+  /* Neutrals & surfaces */
+  --color-bg: #f4f7fa;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f9fafb;
+  --color-border: #e5e7eb;
+  --color-ink: #1f2937;
   --color-muted: #6b7280;
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Radius & elevation */
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
+  --shadow-card: 0 1px 3px 0 rgb(15 23 42 / 0.06), 0 1px 2px -1px rgb(15 23 42 / 0.06);
+  --shadow-modal: 0 20px 25px -5px rgb(15 23 42 / 0.12), 0 8px 10px -6px rgb(15 23 42 / 0.08);
 }
 
-body {
-  margin: 0;
-  background: #f7f8fa;
-  color: #1f2937;
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+  }
+}
+
+/* Hiệu ứng kính mờ từ QLCV */
+.glass-effect {
+  background: rgb(255 255 255 / 0.78);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgb(255 255 255 / 0.35);
+}
+
+/* Thanh cuộn gọn cho danh sách, modal, cột Kanban */
+.ui-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ui-scrollbar::-webkit-scrollbar-track {
+  background: var(--color-surface-muted);
+  border-radius: 9999px;
+}
+
+.ui-scrollbar::-webkit-scrollbar-thumb {
+  background: rgb(107 114 128 / 0.45);
+  border-radius: 9999px;
+}
+
+.ui-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgb(107 114 128 / 0.7);
 }
