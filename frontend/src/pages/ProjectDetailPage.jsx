@@ -1,18 +1,38 @@
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Button } from '../components/ui';
 import DeleteProjectModal from '../features/projects/DeleteProjectModal.jsx';
+import MembersPanel from '../features/projects/MembersPanel.jsx';
 import { formatDate, RoleBadge } from '../features/projects/ProjectCard.jsx';
 import ProjectFormModal from '../features/projects/ProjectFormModal.jsx';
-import { TempButton } from '../features/projects/TempModal.jsx';
 import { isOwner, useProject } from '../features/projects/useProjects.js';
+import TaskBoardSection from '../features/tasks/TaskBoardSection.jsx';
+import TaskDetailModal from '../features/tasks/TaskDetailModal.jsx';
 
-// Tạm thời: chỉ thông tin dự án. Thành viên và Kanban task làm ở PR sau.
+const TABS = [
+  { id: 'tasks', label: 'Công việc' },
+  { id: 'members', label: 'Thành viên' },
+];
+
+// Tab và task đang mở nằm trên URL (?tab=members, ?task=12) để chia sẻ link hoặc mở từ thông báo.
 export default function ProjectDetailPage() {
   const { projectId } = useParams();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { data: project, isPending, isError, error, refetch } = useProject(projectId);
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
+
+  const tab = searchParams.get('tab') === 'members' ? 'members' : 'tasks';
+  const openTaskId = searchParams.get('task');
+
+  function updateParams(changes) {
+    const next = new URLSearchParams(searchParams);
+    Object.entries(changes).forEach(([key, value]) =>
+      value ? next.set(key, value) : next.delete(key),
+    );
+    setSearchParams(next);
+  }
 
   const backLink = (
     <Link to="/projects" className="text-sm font-medium text-primary hover:underline">
@@ -38,9 +58,9 @@ export default function ProjectDetailPage() {
         <div className="mt-4 rounded-lg border border-danger/30 bg-white p-8 text-center">
           <p className="text-danger">{error.message}</p>
           {error.status !== 404 && (
-            <TempButton variant="secondary" className="mt-4" onClick={() => refetch()}>
+            <Button variant="secondary" className="mt-4" onClick={() => refetch()}>
               Thử lại
-            </TempButton>
+            </Button>
           )}
         </div>
       </section>
@@ -60,12 +80,12 @@ export default function ProjectDetailPage() {
         </div>
         {isOwner(project) && (
           <div className="flex gap-2">
-            <TempButton variant="secondary" onClick={() => setEditing(true)}>
+            <Button variant="secondary" size="sm" onClick={() => setEditing(true)}>
               Sửa
-            </TempButton>
-            <TempButton variant="danger" onClick={() => setDeleting(true)}>
+            </Button>
+            <Button variant="danger" size="sm" onClick={() => setDeleting(true)}>
               Xoá
-            </TempButton>
+            </Button>
           </div>
         )}
       </div>
@@ -73,9 +93,51 @@ export default function ProjectDetailPage() {
         {project.description || <span className="text-muted">Chưa có mô tả</span>}
       </p>
 
-      <p className="mt-8 rounded-lg border border-dashed border-muted/40 bg-white p-8 text-center text-muted">
-        Bảng công việc đang được phát triển.
-      </p>
+      <div role="tablist" aria-label="Nội dung dự án" className="mt-6 flex gap-1 border-b border-border">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            id={`tab-${t.id}`}
+            aria-selected={tab === t.id}
+            aria-controls={`panel-${t.id}`}
+            onClick={() => updateParams({ tab: t.id === 'tasks' ? null : t.id })}
+            className={`-mb-px border-b-2 px-4 py-2 text-sm font-semibold transition-colors ${
+              tab === t.id
+                ? 'border-primary text-primary'
+                : 'border-transparent text-muted hover:text-ink'
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="mt-4">
+        {tab === 'tasks' ? (
+          <TaskBoardSection
+            projectId={project.id}
+            onOpenTask={(task) => updateParams({ task: String(task.id) })}
+          />
+        ) : (
+          <div className="max-w-2xl">
+            <MembersPanel
+              project={project}
+              onLeft={() => navigate('/projects', { replace: true })}
+            />
+          </div>
+        )}
+      </div>
+
+      {openTaskId && (
+        <TaskDetailModal
+          key={openTaskId}
+          taskId={openTaskId}
+          project={project}
+          onClose={() => updateParams({ task: null })}
+        />
+      )}
 
       {editing && (
         <ProjectFormModal open project={project} onClose={() => setEditing(false)} />
