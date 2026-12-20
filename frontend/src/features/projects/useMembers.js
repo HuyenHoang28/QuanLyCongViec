@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { addMember, listMembers, removeMember, updateMemberRole } from '../../api/projects.js';
+import { TASKS_KEY } from '../tasks/useTasks.js';
 import { PROJECTS_KEY, projectKey, retryServerErrors } from './useProjects.js';
 
 export const membersKey = (projectId) => ['members', String(projectId)];
@@ -35,8 +36,14 @@ export function useUpdateMemberRole(projectId) {
   );
 }
 
+// Xoá thành viên thì backend bỏ gán task của họ: bỏ cache task để không hiện tên cũ.
 export function useRemoveMember(projectId) {
-  return useMemberMutation(projectId, (userId) => removeMember(projectId, userId));
+  const queryClient = useQueryClient();
+  return useMemberMutation(projectId, async (userId) => {
+    await removeMember(projectId, userId);
+    queryClient.removeQueries({ queryKey: TASKS_KEY, type: 'inactive' });
+    await queryClient.invalidateQueries({ queryKey: TASKS_KEY });
+  });
 }
 
 // Tự rời dự án: xoá cache dự án đó để không refetch ra 404 trước khi chuyển trang.

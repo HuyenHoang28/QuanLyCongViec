@@ -11,7 +11,7 @@ import {
 } from '../../api/tasks.js';
 import { retryServerErrors } from '../projects/useProjects.js';
 
-const TASKS_KEY = ['tasks'];
+export const TASKS_KEY = ['tasks'];
 const listsKey = (projectId) => [...TASKS_KEY, 'list', String(projectId)];
 const listKey = (projectId, filters) => [...listsKey(projectId), filters];
 export const taskKey = (id) => [...TASKS_KEY, 'detail', String(id)];

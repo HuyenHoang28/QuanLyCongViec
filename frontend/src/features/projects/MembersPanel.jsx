@@ -126,7 +126,7 @@ function ConfirmRemoveModal({ projectId, confirm, onClose, onLeft }) {
         ) : (
           <>
             Xoá <strong className="break-words">{confirm?.member.user.full_name}</strong> khỏi dự
-            án? Các task đang giao cho người này sẽ được giữ nguyên.
+            án? Các task đang giao cho người này sẽ chuyển về chưa giao.
           </>
         )}
       </p>
