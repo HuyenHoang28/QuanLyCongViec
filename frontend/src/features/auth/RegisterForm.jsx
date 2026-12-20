@@ -3,7 +3,7 @@ import AuthField from './AuthField.jsx';
 import SubmitButton from './SubmitButton.jsx';
 import { useRegister } from './useAuth.js';
 
-const EMPTY = { displayName: '', email: '', password: '', confirmPassword: '' };
+const EMPTY = { fullName: '', email: '', password: '', confirmPassword: '' };
 
 export default function RegisterForm({ onSuccess }) {
   const registerMutation = useRegister();
@@ -17,10 +17,11 @@ export default function RegisterForm({ onSuccess }) {
 
   function validate() {
     const next = {};
-    if (!values.displayName.trim()) next.displayName = 'Vui lòng nhập tên hiển thị';
+    if (!values.fullName.trim()) next.fullName = 'Vui lòng nhập họ và tên';
     if (!values.email.trim()) next.email = 'Vui lòng nhập email';
     else if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) next.email = 'Email không hợp lệ';
     if (!values.password) next.password = 'Vui lòng nhập mật khẩu';
+    else if (values.password.length < 8) next.password = 'Mật khẩu tối thiểu 8 ký tự';
     if (values.confirmPassword !== values.password) {
       next.confirmPassword = 'Mật khẩu nhập lại không khớp';
     }
@@ -33,7 +34,7 @@ export default function RegisterForm({ onSuccess }) {
     if (!validate()) return;
     registerMutation.mutate(
       {
-        displayName: values.displayName.trim(),
+        fullName: values.fullName.trim(),
         email: values.email.trim(),
         password: values.password,
       },
@@ -49,12 +50,12 @@ export default function RegisterForm({ onSuccess }) {
         </p>
       )}
       <AuthField
-        id="displayName"
-        label="Tên hiển thị"
+        id="fullName"
+        label="Họ và tên"
         autoComplete="name"
-        value={values.displayName}
+        value={values.fullName}
         onChange={handleChange}
-        error={errors.displayName}
+        error={errors.fullName}
       />
       <AuthField
         id="email"
