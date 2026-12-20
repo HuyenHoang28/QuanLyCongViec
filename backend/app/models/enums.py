@@ -18,6 +18,12 @@ class TaskPriority(str, enum.Enum):
     high = "high"
 
 
+class NotificationType(str, enum.Enum):
+    task_assigned = "task_assigned"
+    task_due_soon = "task_due_soon"
+    task_overdue = "task_overdue"
+
+
 def enum_values(enum_cls: type[enum.Enum]) -> list[str]:
     """Lưu giá trị ('todo') thay vì tên enum vào DB."""
     return [e.value for e in enum_cls]
