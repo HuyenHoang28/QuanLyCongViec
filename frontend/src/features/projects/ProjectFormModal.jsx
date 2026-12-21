@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import AuthField from '../auth/AuthField.jsx';
-import TempModal, { TempButton } from './TempModal.jsx';
+import { Button, Input, Modal, Textarea } from '../../components/ui';
 import { useCreateProject, useUpdateProject } from './useProjects.js';
 
 // Tạo dự án mới (project = null) hoặc sửa dự án có sẵn.
@@ -32,14 +31,35 @@ export default function ProjectFormModal({ open, project, onClose }) {
   }
 
   return (
-    <TempModal open={open} title={isEdit ? 'Sửa dự án' : 'Tạo dự án'} onClose={onClose}>
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
+    <Modal
+      open={open}
+      title={isEdit ? 'Sửa dự án' : 'Tạo dự án'}
+      size="md"
+      onClose={onClose}
+      footer={
+        <>
+          <Button variant="secondary" size="sm" onClick={onClose}>
+            Huỷ
+          </Button>
+          <Button
+            type="submit"
+            form="project-form"
+            size="sm"
+            loading={mutation.isPending}
+            loadingText="Đang lưu..."
+          >
+            {isEdit ? 'Lưu' : 'Tạo dự án'}
+          </Button>
+        </>
+      }
+    >
+      <form id="project-form" onSubmit={handleSubmit} noValidate className="space-y-4">
         {mutation.isError && (
-          <p role="alert" className="rounded-md bg-danger/10 px-3 py-2 text-sm text-danger">
+          <p role="alert" className="rounded-md bg-danger-soft px-3 py-2 text-sm text-danger">
             {mutation.error.message}
           </p>
         )}
-        <AuthField
+        <Input
           id="projectName"
           label="Tên dự án"
           value={name}
@@ -48,27 +68,14 @@ export default function ProjectFormModal({ open, project, onClose }) {
           onChange={(event) => setName(event.target.value)}
           error={nameError}
         />
-        <div>
-          <label htmlFor="projectDescription" className="block text-sm font-medium">
-            Mô tả <span className="font-normal text-muted">(không bắt buộc)</span>
-          </label>
-          <textarea
-            id="projectDescription"
-            rows={4}
-            value={description}
-            onChange={(event) => setDescription(event.target.value)}
-            className="mt-1 block w-full resize-y rounded-md border border-muted/40 bg-white px-3 py-2 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary/30"
-          />
-        </div>
-        <div className="flex justify-end gap-2">
-          <TempButton variant="secondary" onClick={onClose}>
-            Huỷ
-          </TempButton>
-          <TempButton type="submit" disabled={mutation.isPending}>
-            {mutation.isPending ? 'Đang lưu...' : isEdit ? 'Lưu' : 'Tạo dự án'}
-          </TempButton>
-        </div>
+        <Textarea
+          id="projectDescription"
+          label="Mô tả (không bắt buộc)"
+          rows={4}
+          value={description}
+          onChange={(event) => setDescription(event.target.value)}
+        />
       </form>
-    </TempModal>
+    </Modal>
   );
 }
