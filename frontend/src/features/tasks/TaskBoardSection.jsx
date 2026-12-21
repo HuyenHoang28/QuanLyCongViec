@@ -130,7 +130,7 @@ export default function TaskBoardSection({ projectId, onOpenTask }) {
             <span className="text-xs font-normal text-muted">Đang cập nhật...</span>
           )}
         </h2>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <div
             role="group"
             aria-label="Chế độ xem"
@@ -150,7 +150,9 @@ export default function TaskBoardSection({ projectId, onOpenTask }) {
               </button>
             ))}
           </div>
-          <Button onClick={() => openForm()}>+ Thêm</Button>
+          <Button size="sm" className="sm:px-4 sm:py-2 sm:text-base" onClick={() => openForm()}>
+            + Thêm
+          </Button>
         </div>
       </div>
 

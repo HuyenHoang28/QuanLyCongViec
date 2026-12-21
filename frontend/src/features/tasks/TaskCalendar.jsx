@@ -33,7 +33,7 @@ function DayTaskList({ dayKey, tasks, onOpenTask, onAddOnDate }) {
 
   return (
     <section aria-label={`Công việc ngày ${formatDate(date)}`} className="mt-4">
-      <div className="mb-2 flex items-center justify-between gap-2">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-semibold first-letter:uppercase">{title}</h3>
         <Button size="sm" variant="secondary" onClick={() => onAddOnDate(dayKey)}>
           + Thêm hạn ngày này
@@ -131,7 +131,7 @@ export default function TaskCalendar({ projectId, serverFilters, matches, onOpen
         <Button variant="secondary" size="sm" onClick={goToday}>
           Hôm nay
         </Button>
-        <span className="ml-auto text-xs text-muted">
+        <span className="w-full text-xs text-muted sm:ml-auto sm:w-auto">
           {isFetching ? 'Đang tải...' : `${inMonthCount} công việc có hạn trong tháng`}
         </span>
       </div>
