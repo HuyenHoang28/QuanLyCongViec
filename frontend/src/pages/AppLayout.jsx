@@ -4,7 +4,11 @@ import { ToastProvider } from '../components/ui';
 import { displayNameOf, useLogout } from '../features/auth/useAuth.js';
 
 // Mục sidebar. Dashboard/Báo cáo (Điệp) thêm vào đây khi có trang.
-const NAV_ITEMS = [{ to: '/projects', label: 'Dự án' }];
+const NAV_ITEMS = [
+  { to: '/dashboard', label: 'Dashboard' },
+  { to: '/projects', label: 'Dự án' },
+  { to: '/reports', label: 'Báo cáo' },
+];
 
 export default function AppLayout({ user }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
