@@ -8,9 +8,9 @@ import {
 } from './useNotifications.js';
 
 const TYPE_META = {
-  assigned: { label: 'Giao việc', variant: 'info' },
-  deadline_soon: { label: 'Sắp hết hạn', variant: 'warning' },
-  overdue: { label: 'Quá hạn', variant: 'danger' },
+  task_assigned: { label: 'Giao việc', variant: 'info' },
+  task_due_soon: { label: 'Sắp hết hạn', variant: 'warning' },
+  task_overdue: { label: 'Quá hạn', variant: 'danger' },
 };
 
 function formatRelativeTime(iso) {
